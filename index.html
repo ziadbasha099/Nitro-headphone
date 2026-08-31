@@ -20,7 +20,7 @@
       <li><a href="#testimonials">آراء العملاء</a></li>
       <li><a href="#footer">تواصل</a></li>
     </ul>
-    <a href="#detail" class="btn btn-primary nav-cta">تسوّق الآن</a>
+    <a href="shop.html" class="btn btn-primary nav-cta" data-shop-link>تسوّق الآن</a>
   </nav>
 </header>
 
@@ -35,7 +35,7 @@
         <p class="hero-sub" data-field="heroSub">سماعات نيترو مصممة لمن يرفض التسويات: صوت نقي، عزل ضوضاء فعّال، وبطارية تدوم لساعات من الأداء الحقيقي.</p>
         <div class="hero-actions">
           <span class="price-tag" data-field="price">$249</span>
-          <a href="#detail" class="btn btn-primary">اطلب الآن</a>
+          <a href="shop.html" class="btn btn-primary" data-shop-link>اطلب الآن</a>
           <a href="#about" class="btn btn-ghost">اكتشف التقنية</a>
         </div>
         <div class="swatches" role="group" aria-label="اختر اللون">
@@ -94,6 +94,9 @@
           <div class="spec-item"><div class="spec-label">الشحن السريع</div><div class="spec-value" data-field="charge">10min→3H</div></div>
           <div class="spec-item"><div class="spec-label">السعر</div><div class="spec-value" data-field="price2">$249</div></div>
         </div>
+        <div class="detail-cta">
+          <a href="shop.html" class="btn btn-primary" data-shop-link>شراء الآن</a>
+        </div>
       </div>
     </div>
   </section>
@@ -111,6 +114,7 @@
           <div class="promo-stat"><b>-38dB</b><span>عزل الضوضاء</span></div>
           <div class="promo-stat"><b>5ms</b><span>زمن استجابة</span></div>
         </div>
+        <a href="shop.html?product=red" class="btn btn-primary" style="margin-top:36px">اطلب Nitro Pulse</a>
       </div>
       <div class="promo-visual reveal">
         <img src="assets/red.webp" alt="Nitro Pulse Red">
@@ -317,9 +321,9 @@
       <div class="footer-col">
         <h4>المنتجات</h4>
         <ul>
-          <li><a href="#detail">Nitro Core</a></li>
-          <li><a href="#detail">Nitro Aero</a></li>
-          <li><a href="#detail">Nitro Pulse</a></li>
+          <li><a href="shop.html?product=black">Nitro Core</a></li>
+          <li><a href="shop.html?product=green">Nitro Aero</a></li>
+          <li><a href="shop.html?product=red">Nitro Pulse</a></li>
           <li><a href="#">إكسسوارات</a></li>
         </ul>
       </div>
@@ -352,6 +356,17 @@
 </footer>
 
 <script src="script.js"></script>
+<script>
+  // Carry the currently-selected product colour through to the shop page
+  document.querySelectorAll('[data-shop-link]').forEach(function(link){
+    link.addEventListener('click', function(){
+      var current = document.body.dataset.product || 'black';
+      if(!link.href.includes('?')){
+        link.href = 'shop.html?product=' + current;
+      }
+    });
+  });
+</script>
 
 </body>
 </html>

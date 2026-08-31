@@ -518,6 +518,12 @@
   }
   [dir="rtl"] .spec-value{text-align:right;}
 
+  .detail-cta{
+    margin-top:36px;
+    max-width:520px;
+  }
+  @media (max-width:900px){.detail-cta{margin-inline:auto;}}
+
   /* ---------- promo banner ---------- */
   .promo{
     position:relative;
