@@ -18,28 +18,6 @@
 .back-link svg{width:18px;height:18px;transform:scaleX(-1);}
 .back-link:hover{color:var(--text);}
 
-.cart-pill{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius-full);
-  padding:9px 16px;
-  color:var(--text);
-  cursor:pointer;
-  font-family:var(--font-mono);
-  font-size:13px;
-  transition:border-color .3s ease;
-}
-.cart-pill:hover{border-color:var(--accent);}
-.cart-pill svg{width:18px;height:18px;stroke:var(--text-dim);}
-.cart-pill #cartCount{
-  color:var(--accent);
-  font-weight:600;
-  transition:color .5s ease;
-}
-
 /* ---------- shop layout ---------- */
 .shop-main{padding:150px 0 100px;}
 @media (max-width:900px){.shop-main{padding:120px 0 70px;}}
@@ -348,3 +326,23 @@
   opacity:1;
   transform:translateX(-50%) translateY(0);
 }
+
+/* ---------- checkout ---------- */
+.page-title{font-size:32px;margin-bottom:32px;}
+[hidden]{display:none !important;}
+.panel{background:var(--surface);border-radius:var(--radius-lg);padding:28px;line-height:1.9;}
+.panel h2{font-size:20px;margin:8px 0;}
+.prose p{color:var(--text-dim);margin-bottom:18px;}
+.checkout-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:start;}
+@media (max-width:900px){.checkout-grid{grid-template-columns:1fr;}}
+.cart-lines{list-style:none;margin-bottom:24px;}
+.cart-line{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);}
+.line-name{flex:1 1 180px;font-weight:700;}
+.line-total{font-family:var(--font-mono);}
+.line-remove{background:none;border:none;color:#ffb4ab;font-family:var(--font-arabic);cursor:pointer;padding:8px;}
+.field{display:block;margin-bottom:12px;font-size:14px;}
+.field input{width:100%;margin-top:4px;padding:12px 14px;background:var(--canvas);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font:inherit;}
+.field input[aria-invalid="true"]{border-color:#ffb4ab;}
+.field small{display:block;min-height:1.6em;color:#ffb4ab;}
+#checkoutForm .btn{width:100%;}
+#checkoutForm .btn:disabled{opacity:.5;cursor:default;}

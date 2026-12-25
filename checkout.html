@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>السلة وإتمام الشراء — NITRO</title>
+<meta name="description" content="راجع سلتك وجرّب إتمام طلب تجريبي.">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="السلة وإتمام الشراء — NITRO">
+<meta property="og:description" content="راجع سلتك وجرّب إتمام طلب تجريبي.">
+<meta property="og:url" content="https://ziadbasha099.github.io/Nitro-headphone/checkout.html">
+<meta property="og:image" content="https://ziadbasha099.github.io/Nitro-headphone/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="logo">NITRO<span>.</span></a>
+    <div class="shop-header-right">
+      <a href="shop.html" class="back-link"><span>المتجر</span></a>
+      <a class="cart-pill" href="checkout.html" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.2a2 2 0 002-1.6L21 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span data-cart-count>0</span></a>
+    </div>
+  </nav>
+</header>
+<main class="shop-main">
+  <div class="wrap">
+    <h1 class="page-title">السلة وإتمام الشراء</h1>
+    <noscript><p class="demo-note">فعّل JavaScript لعرض السلة.</p></noscript>
+    <div id="emptyCart" class="panel" hidden><p>سلتك فارغة.</p><a class="btn btn-primary" href="shop.html">تصفّح المنتجات</a></div>
+    <div id="confirmation" class="panel" tabindex="-1" hidden>
+      <h2>تم تأكيد الطلب التجريبي</h2>
+      <p>رقم الطلب <b id="orderId" dir="ltr"></b> بقيمة <b id="orderTotal" dir="ltr"></b>. لم تُرسل أي بيانات ولم يُخصم أي مبلغ.</p>
+      <a class="btn btn-primary" href="index.html">العودة للرئيسية</a>
+    </div>
+    <div id="checkoutGrid" class="checkout-grid" hidden>
+      <section class="panel" aria-label="محتويات السلة">
+        <ul id="cartLines" class="cart-lines"></ul>
+        <div class="total-row"><span>الإجمالي</span><span class="total-value" id="cartTotal"></span></div>
+      </section>
+      <form id="checkoutForm" class="panel" method="post" novalidate>
+        <h2>بيانات التوصيل</h2>
+        <p class="demo-note">دفع تجريبي: استخدم بيانات وهمية. لا تُرسل ولا تُحفظ.</p>
+        <label class="field">الاسم الكامل
+          <input name="name" type="text" autocomplete="name" required aria-describedby="nameError">
+          <small id="nameError" role="alert"></small>
+        </label>
+        <label class="field">البريد الإلكتروني
+          <input name="email" type="email" autocomplete="email" required aria-describedby="emailError">
+          <small id="emailError" role="alert"></small>
+        </label>
+        <label class="field">الهاتف
+          <input name="phone" type="tel" autocomplete="tel" required aria-describedby="phoneError">
+          <small id="phoneError" role="alert"></small>
+        </label>
+        <label class="field">المدينة
+          <input name="city" type="text" autocomplete="address-level2" required aria-describedby="cityError">
+          <small id="cityError" role="alert"></small>
+        </label>
+        <label class="field">العنوان
+          <input name="address" type="text" autocomplete="street-address" required aria-describedby="addressError">
+          <small id="addressError" role="alert"></small>
+        </label>
+        <button type="submit" class="btn btn-primary" disabled>تأكيد الطلب التجريبي</button>
+      </form>
+    </div>
+    <template id="lineTemplate">
+      <li class="cart-line">
+        <span class="line-name"></span>
+        <div class="qty-stepper">
+          <button type="button" data-action="minus" aria-label="إنقاص الكمية">−</button>
+          <span class="line-qty"></span>
+          <button type="button" data-action="plus" aria-label="زيادة الكمية">+</button>
+        </div>
+        <span class="line-total" dir="ltr"></span>
+        <button type="button" class="line-remove" data-action="remove">حذف</button>
+      </li>
+    </template>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2026 Nitro — مشروع تجريبي</span>
+      <span>تصميم وتطوير: <a data-author href="https://github.com/ziadbasha099" rel="noopener">Ziad Basha</a></span>
+      <div class="legal"><a href="privacy.html">الخصوصية والشروط</a></div>
+    </div>
+    <p class="demo-note">Nitro علامة تجارية خيالية. هذا مشروع تجريبي: المنتجات والأسعار والأرقام والآراء محتوى توضيحي، ولا تُنفَّذ أي عملية بيع.</p>
+  </div>
+</footer>
+<script type="module" src="js/checkout.js"></script>
+</body>
+</html>
